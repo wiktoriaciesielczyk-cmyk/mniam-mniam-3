@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mniam Mniam</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#222;
+color:white;
+margin:0;
+padding:0;
+}
+
+header{
+background:#000;
+padding:20px;
+text-align:center;
+}
+
+h1{
+margin:0;
+color:#ffb300;
+}
+
+.section{
+padding:20px;
+}
+
+.card{
+background:#333;
+margin:10px 0;
+padding:15px;
+border-radius:10px;
+}
+
+button{
+background:#ff9800;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+font-size:16px;
+margin-top:10px;
+}
+
+button:hover{
+background:#e68900;
+}
+
+#cart{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:black;
+padding:15px;
+text-align:center;
+}
+
+a{
+color:#ffcc00;
+}
+
+iframe{
+width:100%;
+height:300px;
+border:0;
+border-radius:10px;
+}
+</style>
+
+<script>
+let koszyk=[];
+let suma=0;
+
+function dodaj(nazwa,cena){
+koszyk.push(nazwa);
+suma+=cena;
+
+document.getElementById("lista").innerHTML=
+koszyk.join(", ");
+
+document.getElementById("suma").innerHTML=
+suma+" zł";
+}
+
+function zamowSMS(){
+let tekst=
+"Zamówienie Mniam Mniam: "+
+koszyk.join(", ")+
+" | Razem: "+suma+" zł";
+
+window.location.href=
+"sms:790879968?body="+encodeURIComponent(tekst);
+}
+</script>
+
+</head>
+<body>
+
+<header>
+<h1>🍔 Mniam Mniam</h1>
+<p>Cicha 11, Bełchatów (Grocholice)</p>
+<p>☎ 790 879 968</p>
+</header>
+
+<div class="section">
+
+<h2>🍔 Burgery</h2>
+
+<div class="card">
+Burger wołowina – 18 zł
+<br>
+<button onclick="dodaj('Burger wołowina',18)">Dodaj</button>
+</div>
+
+<div class="card">
+Burger kurczak – 17 zł
+<br>
+<button onclick="dodaj('Burger kurczak',17)">Dodaj</button>
+</div>
+
+<div class="card">
+Smash Burger – 24 zł
+<br>
+<button onclick="dodaj('Smash Burger',24)">Dodaj</button>
+</div>
+
+<h2>🌯 Kebaby</h2>
+
+<div class="card">
+Kebab wołowina – 18 zł
+<br>
+<button onclick="dodaj('Kebab wołowina',18)">Dodaj</button>
+</div>
+
+<div class="card">
+Kebab kurczak – 17 zł
+<br>
+<button onclick="dodaj('Kebab kurczak',17)">Dodaj</button>
+</div>
+
+<h2>🌭 Hot Dogi</h2>
+
+<div class="card">
+Hot Dog – 8 zł
+<br>
+<button onclick="dodaj('Hot Dog',8)">Dodaj</button>
+</div>
+
+<div class="card">
+Hot Dog amerykański – 12 zł
+<br>
+<button onclick="dodaj('Hot Dog amerykański',12)">Dodaj</button>
+</div>
+
+<h2>🥖 Zapiekanki</h2>
+
+<div class="card">
+Zapiekanka tradycyjna – 14 zł
+<br>
+<button onclick="dodaj('Zapiekanka tradycyjna',14)">Dodaj</button>
+</div>
+
+<div class="card">
+Zapiekanka hawajska – 15 zł
+<br>
+<button onclick="dodaj('Zapiekanka hawajska',15)">Dodaj</button>
+</div>
+
+<div class="card">
+Zapiekanka włoska – 18 zł
+<br>
+<button onclick="dodaj('Zapiekanka włoska',18)">Dodaj</button>
+</div>
+
+<h2>🍟 Dodatki</h2>
+
+<div class="card">
+Frytki małe – 6 zł
+<br>
+<button onclick="dodaj('Frytki małe',6)">Dodaj</button>
+</div>
+
+<div class="card">
+Frytki duże – 9 zł
+<br>
+<button onclick="dodaj('Frytki duże',9)">Dodaj</button>
+</div>
+
+<div class="card">
+Cheese Bacon Fries – 13 zł
+<br>
+<button onclick="dodaj('Cheese Bacon Fries',13)">Dodaj</button>
+</div>
+
+<h2>☕ Napoje</h2>
+
+<div class="card">Herbata czarna – 5 zł</div>
+<div class="card">Herbata zielona – 5 zł</div>
+<div class="card">Owocowa – 7 zł</div>
+
+<div class="card">Espresso – 5 zł</div>
+<div class="card">Americano – 7 zł</div>
+<div class="card">Latte – 10 zł</div>
+
+<div class="card">Smoothie bananowe – 9 zł</div>
+<div class="card">Smoothie truskawkowe – 9 zł</div>
+<div class="card">Smoothie bananowo-truskawkowe – 10 zł</div>
+
+<h2>🍦 Desery</h2>
+
+<div class="card">Gałka lodów – 4 zł</div>
+<div class="card">Gofr – 8-16 zł</div>
+<div class="card">Deser lodowy mały – 12 zł</div>
+<div class="card">Deser lodowy duży – 15 zł</div>
+
+<h2>🎁 Zestawy</h2>
+
+<div class="card">Burger wołowina + frytki małe + napój = 27 zł</div>
+<div class="card">Kebab kurczak + napój + lód = 25 zł</div>
+<div class="card">Smash Burger + frytki małe + napój = 34 zł</div>
+<div class="card">Hot dog amerykański + frytki małe + napój = 20 zł</div>
+
+<h2>🕒 Godziny otwarcia</h2>
+
+<div class="card">
+Poniedziałek 10:00-19:00<br>
+Wtorek 9:00-19:00<br>
+Środa 10:00-19:00<br>
+Czwartek 9:00-19:00<br>
+Piątek 10:00-19:00<br>
+Sobota 9:00-19:00<br>
+Niedziela 11:30-18:00<br><br>
+
+Wtorki, czwartki i soboty świeże śniadania.
+</div>
+
+<h2>📍 Lokalizacja</h2>
+
+<iframe
+src="https://maps.google.com/maps?q=Cicha%2011%20Belchatow&t=&z=15&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+<h2>💳 Płatność BLIK</h2>
+
+<div class="card">
+Numer telefonu do płatności BLIK:
+<br><br>
+<b>790 879 968</b>
+</div>
+
+<h2>📧 Kontakt</h2>
+
+<div class="card">
+Email:
+<br>
+kubat2011@interia.pl
+</div>
+
+<br><br><br><br><br>
+
+</div>
+
+<div id="cart">
+🛒 Koszyk:
+<span id="lista">Pusty</span>
+<br>
+💰 Razem:
+<span id="suma">0 zł</span>
+<br><br>
+<button onclick="zamowSMS()">Wyślij zamówienie SMS</button>
+</div>
+
+</body>
+</html>
